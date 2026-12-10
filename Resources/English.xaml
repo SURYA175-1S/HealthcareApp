@@ -1,0 +1,117 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Application -->
+    <sys:String x:Key="AppTitle">PERFINT HEALTHCARE - PRODUCT MANAGEMENT</sys:String>
+    <sys:String x:Key="ProductDetails">Product Details</sys:String>
+    <sys:String x:Key="Products">Products</sys:String>
+    <sys:String x:Key="ComponentManagement">Component Management</sys:String>
+
+    <!-- Labels -->
+    <sys:String x:Key="ProductCode">Product Code</sys:String>
+    <sys:String x:Key="ProductName">Product Name</sys:String>
+    <sys:String x:Key="Description">Description</sys:String>
+    <sys:String x:Key="Active">Active</sys:String>
+    <sys:String x:Key="ComponentName">Component Name</sys:String>
+    <sys:String x:Key="Quantity">Quantity</sys:String>
+    <sys:String x:Key="UnitCost">Unit Cost</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="Add">Add</sys:String>
+    <sys:String x:Key="Edit">Edit</sys:String>
+    <sys:String x:Key="Update">Update</sys:String>
+    <sys:String x:Key="Delete">Delete</sys:String>
+    <sys:String x:Key="Clear">Clear</sys:String>
+    <sys:String x:Key="Refresh">Refresh</sys:String>
+
+    <!-- Search and Filter -->
+    <sys:String x:Key="SearchHint">Search by product code or name</sys:String>
+    <sys:String x:Key="All">All</sys:String>
+    <sys:String x:Key="Inactive">Inactive</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="ID">ID</sys:String>
+    <sys:String x:Key="Code">Code</sys:String>
+    <sys:String x:Key="Name">Name</sys:String>
+    <sys:String x:Key="ComponentID">Component ID</sys:String>
+    <sys:String x:Key="TotalCost">Total Cost</sys:String>
+
+    <!-- Cost -->
+    <sys:String x:Key="ProductTotalCost">Total Component Cost: {0:N2}</sys:String>
+    <sys:String x:Key="ProductTotalCostLabel">Total Component Cost:</sys:String>
+
+    <!-- Success Messages -->
+    <sys:String x:Key="ProductAdded">Product added successfully.</sys:String>
+    <sys:String x:Key="ProductUpdated">Product updated successfully.</sys:String>
+    <sys:String x:Key="ProductDeleted">Product deleted successfully.</sys:String>
+    <sys:String x:Key="ComponentAdded">Component added successfully.</sys:String>
+    <sys:String x:Key="ComponentUpdated">Component updated successfully.</sys:String>
+    <sys:String x:Key="ComponentDeleted">Component deleted successfully.</sys:String>
+
+    <!-- General Messages -->
+    <sys:String x:Key="SelectProduct">Please select a product.</sys:String>
+    <sys:String x:Key="EnterProductCode">Please enter product code.</sys:String>
+    <sys:String x:Key="EnterProductName">Please enter product name.</sys:String>
+    <sys:String x:Key="EnterComponentName">Please enter component name.</sys:String>
+    <sys:String x:Key="DatabaseError">A database error occurred.</sys:String>
+
+    <!-- Product Messages -->
+    <sys:String x:Key="ProductsLoaded">{0} product(s) loaded.</sys:String>
+    <sys:String x:Key="LoadProductsError">Unable to load products. Check the database connection.</sys:String>
+    <sys:String x:Key="ProductCodeRequired">Product code is required.</sys:String>
+    <sys:String x:Key="ProductNameRequired">Product name is required.</sys:String>
+    <sys:String x:Key="ProductCodeLength">Product code cannot exceed 50 characters.</sys:String>
+    <sys:String x:Key="ProductNameLength">Product name cannot exceed 100 characters.</sys:String>
+    <sys:String x:Key="DescriptionLength">Description cannot exceed 250 characters.</sys:String>
+    <sys:String x:Key="DuplicateProductCode">This product code already exists.</sys:String>
+    <sys:String x:Key="ProductAddedError">Unable to add product.</sys:String>
+    <sys:String x:Key="SelectProductEdit">Please select a product to edit.</sys:String>
+    <sys:String x:Key="EditProductInstruction">Edit the product details and click Update.</sys:String>
+    <sys:String x:Key="DuplicateUpdateCode">Another product already uses this product code.</sys:String>
+    <sys:String x:Key="ProductNotFound">Product not found.</sys:String>
+    <sys:String x:Key="ProductUpdatedError">Unable to update product.</sys:String>
+    <sys:String x:Key="SelectProductDelete">Please select a product to delete.</sys:String>
+    <sys:String x:Key="ConfirmDeleteTitle">Confirm Delete</sys:String>
+    <sys:String x:Key="ConfirmDeleteProduct">Are you sure you want to delete product {0}?</sys:String>
+    <sys:String x:Key="DeleteProductWithComponents">Cannot delete this product because it has components. Delete its components first.</sys:String>
+    <sys:String x:Key="DeleteProductError">An error occurred while deleting the product.</sys:String>
+    <sys:String x:Key="SelectProductMessage">Select a product.</sys:String>
+
+    <!-- Component Messages -->
+    <sys:String x:Key="ComponentsLoaded">{0} component(s) loaded.</sys:String>
+    <sys:String x:Key="LoadComponentsError">Unable to load components.</sys:String>
+    <sys:String x:Key="SelectProductFirst">Please select a product first.</sys:String>
+    <sys:String x:Key="ComponentNameRequired">Component name is required.</sys:String>
+    <sys:String x:Key="ComponentNameLength">Component name cannot exceed 100 characters.</sys:String>
+    <sys:String x:Key="InvalidQuantity">Quantity must be greater than zero.</sys:String>
+    <sys:String x:Key="InvalidUnitCost">Unit cost cannot be negative.</sys:String>
+    <sys:String x:Key="ComponentAddedError">Unable to add component.</sys:String>
+    <sys:String x:Key="SelectComponentEdit">Please select a component to edit.</sys:String>
+    <sys:String x:Key="EditComponentInstruction">Edit the component details and click Update.</sys:String>
+    <sys:String x:Key="ComponentNotFound">Component not found.</sys:String>
+    <sys:String x:Key="ComponentUpdatedError">Unable to update component.</sys:String>
+    <sys:String x:Key="SelectComponentDelete">Please select a component to delete.</sys:String>
+    <sys:String x:Key="ComponentDeletedError">Unable to delete component.</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Settings">Settings</sys:String>
+    <sys:String x:Key="Language">Language</sys:String>
+    <sys:String x:Key="TotalProducts">Total Products</sys:String>
+    <sys:String x:Key="TotalComponents">Total Components</sys:String>
+    <sys:String x:Key="ActiveProducts">Active Products</sys:String>
+    <sys:String x:Key="InactiveProducts">Inactive Products</sys:String>
+    <sys:String x:Key="ProductManagement">Product Management</sys:String>
+
+    <!-- Validation and Refresh -->
+    <sys:String x:Key="SelectProductUpdate">Please select a product to update.</sys:String>
+    <sys:String x:Key="SelectComponentUpdate">Please select a component to update.</sys:String>
+    <sys:String x:Key="InvalidQuantityFormat">Please enter a valid whole number for quantity.</sys:String>
+    <sys:String x:Key="InvalidUnitCostFormat">Please enter a valid numeric unit cost.</sys:String>
+    <sys:String x:Key="InvalidUnitCostRange">Unit cost is too large.</sys:String>
+    <sys:String x:Key="RefreshFailed">Could not refresh data from the database.</sys:String>
+
+
+</ResourceDictionary>

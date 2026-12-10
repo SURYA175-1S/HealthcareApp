@@ -1,0 +1,118 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Application -->
+    <sys:String x:Key="AppTitle">PERFINT HEALTHCARE - PRODUKTVERWALTUNG</sys:String>
+    <sys:String x:Key="ProductDetails">Produktdetails</sys:String>
+    <sys:String x:Key="Products">Produkte</sys:String>
+    <sys:String x:Key="ComponentManagement">Komponentenverwaltung</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dashboard">Übersicht</sys:String>
+    <sys:String x:Key="Settings">Einstellungen</sys:String>
+    <sys:String x:Key="Language">Sprache</sys:String>
+    <sys:String x:Key="TotalProducts">Produkte insgesamt</sys:String>
+    <sys:String x:Key="TotalComponents">Komponenten insgesamt</sys:String>
+    <sys:String x:Key="ActiveProducts">Aktive Produkte</sys:String>
+    <sys:String x:Key="InactiveProducts">Inaktive Produkte</sys:String>
+    <sys:String x:Key="ProductManagement">Produktverwaltung</sys:String>
+
+    <!-- Labels -->
+    <sys:String x:Key="ProductCode">Produktcode</sys:String>
+    <sys:String x:Key="ProductName">Produktname</sys:String>
+    <sys:String x:Key="Description">Beschreibung</sys:String>
+    <sys:String x:Key="Active">Aktiv</sys:String>
+    <sys:String x:Key="Inactive">Inaktiv</sys:String>
+    <sys:String x:Key="ComponentName">Komponentenname</sys:String>
+    <sys:String x:Key="Quantity">Menge</sys:String>
+    <sys:String x:Key="UnitCost">Stückkosten</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="Add">Hinzufügen</sys:String>
+    <sys:String x:Key="Edit">Bearbeiten</sys:String>
+    <sys:String x:Key="Update">Aktualisieren</sys:String>
+    <sys:String x:Key="Delete">Löschen</sys:String>
+    <sys:String x:Key="Clear">Leeren</sys:String>
+    <sys:String x:Key="Refresh">Aktualisieren</sys:String>
+
+    <!-- Search and Filter -->
+    <sys:String x:Key="SearchHint">Nach Produktcode oder Produktname suchen</sys:String>
+    <sys:String x:Key="All">Alle</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="ID">ID</sys:String>
+    <sys:String x:Key="Code">Code</sys:String>
+    <sys:String x:Key="Name">Name</sys:String>
+    <sys:String x:Key="ComponentID">Komponenten-ID</sys:String>
+    <sys:String x:Key="TotalCost">Gesamtkosten</sys:String>
+
+    <!-- Cost -->
+    <sys:String x:Key="ProductTotalCost">Gesamte Komponentenkosten: {0:N2}</sys:String>
+    <sys:String x:Key="ProductTotalCostLabel">Gesamte Komponentenkosten:</sys:String>
+
+    <!-- Success Messages -->
+    <sys:String x:Key="ProductAdded">Produkt erfolgreich hinzugefügt.</sys:String>
+    <sys:String x:Key="ProductUpdated">Produkt erfolgreich aktualisiert.</sys:String>
+    <sys:String x:Key="ProductDeleted">Produkt erfolgreich gelöscht.</sys:String>
+    <sys:String x:Key="ComponentAdded">Komponente erfolgreich hinzugefügt.</sys:String>
+    <sys:String x:Key="ComponentUpdated">Komponente erfolgreich aktualisiert.</sys:String>
+    <sys:String x:Key="ComponentDeleted">Komponente erfolgreich gelöscht.</sys:String>
+
+    <!-- General Messages -->
+    <sys:String x:Key="SelectProduct">Bitte wählen Sie ein Produkt aus.</sys:String>
+    <sys:String x:Key="EnterProductCode">Bitte geben Sie einen Produktcode ein.</sys:String>
+    <sys:String x:Key="EnterProductName">Bitte geben Sie einen Produktnamen ein.</sys:String>
+    <sys:String x:Key="EnterComponentName">Bitte geben Sie einen Komponentennamen ein.</sys:String>
+    <sys:String x:Key="DatabaseError">Ein Datenbankfehler ist aufgetreten.</sys:String>
+    <sys:String x:Key="RefreshFailed">Daten konnten nicht aus der Datenbank aktualisiert werden.</sys:String>
+
+    <!-- Product Messages -->
+    <sys:String x:Key="ProductsLoaded">{0} Produkt(e) geladen.</sys:String>
+    <sys:String x:Key="LoadProductsError">Produkte konnten nicht geladen werden. Bitte überprüfen Sie die Datenbankverbindung.</sys:String>
+    <sys:String x:Key="ProductCodeRequired">Der Produktcode ist erforderlich.</sys:String>
+    <sys:String x:Key="ProductNameRequired">Der Produktname ist erforderlich.</sys:String>
+    <sys:String x:Key="ProductCodeLength">Der Produktcode darf höchstens 50 Zeichen enthalten.</sys:String>
+    <sys:String x:Key="ProductNameLength">Der Produktname darf höchstens 100 Zeichen enthalten.</sys:String>
+    <sys:String x:Key="DescriptionLength">Die Beschreibung darf höchstens 250 Zeichen enthalten.</sys:String>
+    <sys:String x:Key="DuplicateProductCode">Dieser Produktcode ist bereits vorhanden.</sys:String>
+    <sys:String x:Key="ProductAddedError">Produkt konnte nicht hinzugefügt werden.</sys:String>
+    <sys:String x:Key="SelectProductEdit">Bitte wählen Sie ein Produkt zum Bearbeiten aus.</sys:String>
+    <sys:String x:Key="EditProductInstruction">Bearbeiten Sie die Produktdetails und klicken Sie auf Aktualisieren.</sys:String>
+    <sys:String x:Key="DuplicateUpdateCode">Dieser Produktcode wird bereits von einem anderen Produkt verwendet.</sys:String>
+    <sys:String x:Key="ProductNotFound">Produkt nicht gefunden.</sys:String>
+    <sys:String x:Key="ProductUpdatedError">Produkt konnte nicht aktualisiert werden.</sys:String>
+    <sys:String x:Key="SelectProductDelete">Bitte wählen Sie ein Produkt zum Löschen aus.</sys:String>
+    <sys:String x:Key="ConfirmDeleteTitle">Löschen bestätigen</sys:String>
+    <sys:String x:Key="ConfirmDeleteProduct">Möchten Sie das Produkt {0} wirklich löschen?</sys:String>
+    <sys:String x:Key="DeleteProductWithComponents">Dieses Produkt kann nicht gelöscht werden, da es Komponenten enthält. Löschen Sie zuerst die Komponenten.</sys:String>
+    <sys:String x:Key="DeleteProductError">Beim Löschen des Produkts ist ein Fehler aufgetreten.</sys:String>
+    <sys:String x:Key="SelectProductMessage">Bitte wählen Sie ein Produkt aus.</sys:String>
+
+    <!-- Component Messages -->
+    <sys:String x:Key="ComponentsLoaded">{0} Komponente(n) geladen.</sys:String>
+    <sys:String x:Key="LoadComponentsError">Komponenten konnten nicht geladen werden.</sys:String>
+    <sys:String x:Key="SelectProductFirst">Bitte wählen Sie zuerst ein Produkt aus.</sys:String>
+    <sys:String x:Key="ComponentNameRequired">Der Komponentenname ist erforderlich.</sys:String>
+    <sys:String x:Key="ComponentNameLength">Der Komponentenname darf höchstens 100 Zeichen enthalten.</sys:String>
+    <sys:String x:Key="InvalidQuantity">Die Menge muss größer als null sein.</sys:String>
+    <sys:String x:Key="InvalidUnitCost">Die Stückkosten dürfen nicht negativ sein.</sys:String>
+    <sys:String x:Key="ComponentAddedError">Komponente konnte nicht hinzugefügt werden.</sys:String>
+    <sys:String x:Key="SelectComponentEdit">Bitte wählen Sie eine Komponente zum Bearbeiten aus.</sys:String>
+    <sys:String x:Key="EditComponentInstruction">Bearbeiten Sie die Komponentendetails und klicken Sie auf Aktualisieren.</sys:String>
+    <sys:String x:Key="ComponentNotFound">Komponente nicht gefunden.</sys:String>
+    <sys:String x:Key="ComponentUpdatedError">Komponente konnte nicht aktualisiert werden.</sys:String>
+    <sys:String x:Key="SelectComponentDelete">Bitte wählen Sie eine Komponente zum Löschen aus.</sys:String>
+    <sys:String x:Key="ComponentDeletedError">Komponente konnte nicht gelöscht werden.</sys:String>
+
+
+    <sys:String x:Key="SelectProductUpdate">Bitte wählen Sie ein Produkt zum Aktualisieren aus.</sys:String>
+    <sys:String x:Key="SelectComponentUpdate">Bitte wählen Sie eine Komponente zum Aktualisieren aus.</sys:String>
+    <sys:String x:Key="InvalidQuantityFormat">Bitte geben Sie eine gültige ganze Zahl für die Menge ein.</sys:String>
+    <sys:String x:Key="InvalidUnitCostFormat">Bitte geben Sie gültige numerische Stückkosten ein.</sys:String>
+    <sys:String x:Key="InvalidUnitCostRange">Die Stückkosten überschreiten den zulässigen Wertebereich.</sys:String>
+    
+
+
+</ResourceDictionary>

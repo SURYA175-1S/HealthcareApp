@@ -1,0 +1,117 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Application -->
+    <sys:String x:Key="AppTitle">பெர்ஃபின்ட் ஹெல்த்கேர் - தயாரிப்பு மேலாண்மை</sys:String>
+    <sys:String x:Key="ProductDetails">தயாரிப்பு விவரங்கள்</sys:String>
+    <sys:String x:Key="Products">தயாரிப்புகள்</sys:String>
+    <sys:String x:Key="ComponentManagement">உதிரிபாக மேலாண்மை</sys:String>
+
+    <!-- Labels -->
+    <sys:String x:Key="ProductCode">தயாரிப்பு குறியீடு</sys:String>
+    <sys:String x:Key="ProductName">தயாரிப்பு பெயர்</sys:String>
+    <sys:String x:Key="Description">விளக்கம்</sys:String>
+    <sys:String x:Key="Active">செயலில் உள்ளது</sys:String>
+    <sys:String x:Key="ComponentName">உதிரிபாகத்தின் பெயர்</sys:String>
+    <sys:String x:Key="Quantity">அளவு</sys:String>
+    <sys:String x:Key="UnitCost">அலகு விலை</sys:String>
+
+    <!-- Buttons -->
+    <sys:String x:Key="Add">சேர்</sys:String>
+    <sys:String x:Key="Edit">திருத்து</sys:String>
+    <sys:String x:Key="Update">புதுப்பி</sys:String>
+    <sys:String x:Key="Delete">நீக்கு</sys:String>
+    <sys:String x:Key="Clear">அழி</sys:String>
+    <sys:String x:Key="Refresh">புதுப்பி</sys:String>
+
+    <!-- Search and Filter -->
+    <sys:String x:Key="SearchHint">தயாரிப்பு குறியீடு அல்லது பெயரைத் தேடுக</sys:String>
+    <sys:String x:Key="All">அனைத்தும்</sys:String>
+    <sys:String x:Key="Inactive">செயலற்றது</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="ID">எண்</sys:String>
+    <sys:String x:Key="Code">குறியீடு</sys:String>
+    <sys:String x:Key="Name">பெயர்</sys:String>
+    <sys:String x:Key="ComponentID">உதிரிபாக எண்</sys:String>
+    <sys:String x:Key="TotalCost">மொத்த விலை</sys:String>
+
+    <!-- Cost -->
+    <sys:String x:Key="ProductTotalCost">மொத்த உதிரிபாகச் செலவு: {0:N2}</sys:String>
+    <sys:String x:Key="ProductTotalCostLabel">மொத்த உதிரிபாகச் செலவு:</sys:String>
+
+    <!-- Success Messages -->
+    <sys:String x:Key="ProductAdded">தயாரிப்பு வெற்றிகரமாக சேர்க்கப்பட்டது.</sys:String>
+    <sys:String x:Key="ProductUpdated">தயாரிப்பு வெற்றிகரமாக புதுப்பிக்கப்பட்டது.</sys:String>
+    <sys:String x:Key="ProductDeleted">தயாரிப்பு வெற்றிகரமாக நீக்கப்பட்டது.</sys:String>
+    <sys:String x:Key="ComponentAdded">உதிரிபாகம் வெற்றிகரமாக சேர்க்கப்பட்டது.</sys:String>
+    <sys:String x:Key="ComponentUpdated">உதிரிபாகம் வெற்றிகரமாக புதுப்பிக்கப்பட்டது.</sys:String>
+    <sys:String x:Key="ComponentDeleted">உதிரிபாகம் வெற்றிகரமாக நீக்கப்பட்டது.</sys:String>
+
+    <!-- General Messages -->
+    <sys:String x:Key="SelectProduct">தயவுசெய்து ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="EnterProductCode">தயாரிப்பு குறியீட்டை உள்ளிடவும்.</sys:String>
+    <sys:String x:Key="EnterProductName">தயாரிப்பு பெயரை உள்ளிடவும்.</sys:String>
+    <sys:String x:Key="EnterComponentName">உதிரிபாகத்தின் பெயரை உள்ளிடவும்.</sys:String>
+    <sys:String x:Key="DatabaseError">தரவுத்தளப் பிழை ஏற்பட்டுள்ளது.</sys:String>
+
+    <!-- Product Messages -->
+    <sys:String x:Key="ProductsLoaded">{0} தயாரிப்புகள் ஏற்றப்பட்டன.</sys:String>
+    <sys:String x:Key="LoadProductsError">தயாரிப்புகளை ஏற்ற முடியவில்லை. தரவுத்தள இணைப்பைச் சரிபார்க்கவும்.</sys:String>
+    <sys:String x:Key="ProductCodeRequired">தயாரிப்பு குறியீடு அவசியம்.</sys:String>
+    <sys:String x:Key="ProductNameRequired">தயாரிப்பு பெயர் அவசியம்.</sys:String>
+    <sys:String x:Key="ProductCodeLength">தயாரிப்பு குறியீடு 50 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்.</sys:String>
+    <sys:String x:Key="ProductNameLength">தயாரிப்பு பெயர் 100 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்.</sys:String>
+    <sys:String x:Key="DescriptionLength">விளக்கம் 250 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்.</sys:String>
+    <sys:String x:Key="DuplicateProductCode">இந்த தயாரிப்பு குறியீடு ஏற்கனவே உள்ளது.</sys:String>
+    <sys:String x:Key="ProductAddedError">தயாரிப்பைச் சேர்க்க முடியவில்லை.</sys:String>
+    <sys:String x:Key="SelectProductEdit">திருத்துவதற்கு ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="EditProductInstruction">தயாரிப்பு விவரங்களைத் திருத்தி புதுப்பி பொத்தானை அழுத்தவும்.</sys:String>
+    <sys:String x:Key="DuplicateUpdateCode">இந்த குறியீட்டை மற்றொரு தயாரிப்பு ஏற்கனவே பயன்படுத்துகிறது.</sys:String>
+    <sys:String x:Key="ProductNotFound">தயாரிப்பைக் காணவில்லை.</sys:String>
+    <sys:String x:Key="ProductUpdatedError">தயாரிப்பைப் புதுப்பிக்க முடியவில்லை.</sys:String>
+    <sys:String x:Key="SelectProductDelete">நீக்குவதற்கு ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="ConfirmDeleteTitle">நீக்குவதை உறுதிப்படுத்தவும்</sys:String>
+    <sys:String x:Key="ConfirmDeleteProduct">{0} தயாரிப்பை நிச்சயமாக நீக்க விரும்புகிறீர்களா?</sys:String>
+    <sys:String x:Key="DeleteProductWithComponents">இந்த தயாரிப்பில் உதிரிபாகங்கள் உள்ளதால் நீக்க முடியாது. முதலில் உதிரிபாகங்களை நீக்கவும்.</sys:String>
+    <sys:String x:Key="DeleteProductError">தயாரிப்பை நீக்கும்போது பிழை ஏற்பட்டது.</sys:String>
+    <sys:String x:Key="SelectProductMessage">ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+
+    <!-- Component Messages -->
+    <sys:String x:Key="ComponentsLoaded">{0} உதிரிபாகங்கள் ஏற்றப்பட்டன.</sys:String>
+    <sys:String x:Key="LoadComponentsError">உதிரிபாகங்களை ஏற்ற முடியவில்லை.</sys:String>
+    <sys:String x:Key="SelectProductFirst">முதலில் ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="ComponentNameRequired">உதிரிபாகத்தின் பெயர் அவசியம்.</sys:String>
+    <sys:String x:Key="ComponentNameLength">உதிரிபாகத்தின் பெயர் 100 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்.</sys:String>
+    <sys:String x:Key="InvalidQuantity">அளவு பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்.</sys:String>
+    <sys:String x:Key="InvalidUnitCost">அலகு விலை எதிர்மறையாக இருக்கக்கூடாது.</sys:String>
+    <sys:String x:Key="ComponentAddedError">உதிரிபாகத்தைச் சேர்க்க முடியவில்லை.</sys:String>
+    <sys:String x:Key="SelectComponentEdit">திருத்துவதற்கு ஒரு உதிரிபாகத்தைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="EditComponentInstruction">உதிரிபாக விவரங்களைத் திருத்தி புதுப்பி பொத்தானை அழுத்தவும்.</sys:String>
+    <sys:String x:Key="ComponentNotFound">உதிரிபாகத்தைக் காணவில்லை.</sys:String>
+    <sys:String x:Key="ComponentUpdatedError">உதிரிபாகத்தைப் புதுப்பிக்க முடியவில்லை.</sys:String>
+    <sys:String x:Key="SelectComponentDelete">நீக்குவதற்கு ஒரு உதிரிபாகத்தைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="ComponentDeletedError">உதிரிபாகத்தை நீக்க முடியவில்லை.</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dashboard">முகப்புப் பலகை</sys:String>
+    <sys:String x:Key="Settings">அமைப்புகள்</sys:String>
+    <sys:String x:Key="Language">மொழி</sys:String>
+    <sys:String x:Key="TotalProducts">மொத்த தயாரிப்புகள்</sys:String>
+    <sys:String x:Key="TotalComponents">மொத்த உதிரிபாகங்கள்</sys:String>
+    <sys:String x:Key="ActiveProducts">செயலில் உள்ள தயாரிப்புகள்</sys:String>
+    <sys:String x:Key="InactiveProducts">செயலற்ற தயாரிப்புகள்</sys:String>
+    <sys:String x:Key="ProductManagement">தயாரிப்பு மேலாண்மை</sys:String>
+
+    <!-- Validation and Refresh -->
+    <sys:String x:Key="SelectProductUpdate">புதுப்பிக்க ஒரு தயாரிப்பைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="SelectComponentUpdate">புதுப்பிக்க ஒரு உதிரிபாகத்தைத் தேர்ந்தெடுக்கவும்.</sys:String>
+    <sys:String x:Key="InvalidQuantityFormat">அளவை சரியான முழு எண்ணாக உள்ளிடவும்.</sys:String>
+    <sys:String x:Key="InvalidUnitCostFormat">அலகு விலையை சரியான எண்ணாக உள்ளிடவும்.</sys:String>
+    <sys:String x:Key="InvalidUnitCostRange">அலகு விலை அனுமதிக்கப்பட்ட வரம்பை மீறுகிறது.</sys:String>
+    <sys:String x:Key="RefreshFailed">தரவுத்தளத்திலிருந்து தரவைப் புதுப்பிக்க முடியவில்லை.</sys:String>
+
+
+</ResourceDictionary>

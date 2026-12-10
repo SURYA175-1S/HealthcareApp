@@ -1,0 +1,1093 @@
+﻿<Window x:Class="PerfintHealthcareApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource AppTitle}"
+        Width="1550" Height="950"
+        MinWidth="1150" MinHeight="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#EAF3FA"
+        FontFamily="Segoe UI"
+        FontSize="13">
+
+    <Window.Resources>
+
+        <!-- ICON FONTS -->
+        <Style x:Key="MdlIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="EmojiIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI Emoji"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- CARD -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D3E5F1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+
+        <!-- TEXTBOX -->
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="Margin" Value="0,4,0,7"/>
+            <Setter Property="Background" Value="#FAFCFE"/>
+            <Setter Property="Foreground" Value="#173B59"/>
+            <Setter Property="BorderBrush" Value="#BDD7E9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- COMBOBOX -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="7,4"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#173B59"/>
+            <Setter Property="BorderBrush" Value="#BDD7E9"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- BUTTON -->
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="68"/>
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#078C91"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Opacity" Value="0.88"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="Opacity" Value="0.72"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd"
+                                        Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AddStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#079B78"/>
+        </Style>
+
+        <Style x:Key="EditStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#397FBD"/>
+        </Style>
+
+        <Style x:Key="UpdateStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#08718B"/>
+        </Style>
+
+        <Style x:Key="DeleteStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#E34B50"/>
+        </Style>
+
+        <Style x:Key="ClearStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#607D98"/>
+        </Style>
+
+        <!-- LABELS -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#244B69"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,3,0,2"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="NavText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="CardCaption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#536E85"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="CardNumber" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#103B5C"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- DATAGRID -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#173B59"/>
+            <Setter Property="BorderBrush" Value="#C9DFEF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowHeight" Value="38"/>
+            <Setter Property="ColumnHeaderHeight" Value="42"/>
+            <Setter Property="AlternatingRowBackground" Value="#F2F8FC"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#DCEAF4"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#E5F1F9"/>
+            <Setter Property="Foreground" Value="#103B5C"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#C9DFEF"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="Transparent" Padding="10,0">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E3F1FA"/>
+                </Trigger>
+
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#BFE3F6"/>
+                    <Setter Property="Foreground" Value="#103B5C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- ROOT -->
+    <Grid Margin="6">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="235"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT SIDEBAR -->
+        <Border Grid.Column="0"
+                Background="#063754"
+                CornerRadius="12">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- BRAND -->
+                <StackPanel Grid.Row="0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="&#xE710;"
+                               Style="{StaticResource MdlIcon}"
+                               FontSize="54"
+                               Foreground="#27D5D8"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="PERFINT"
+                               Foreground="White"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Margin="0,8,0,0"/>
+
+                    <TextBlock Text="HEALTHCARE"
+                               Foreground="White"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Innovation for Better Care"
+                               Foreground="#A9DDE8"
+                               FontSize="11"
+                               FontStyle="Italic"
+                               HorizontalAlignment="Center"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <!-- LANGUAGE + TAGLINE -->
+                <StackPanel Grid.Row="1" Margin="17,0,17,22">
+
+                    <TextBlock Text="Care Today..."
+                               Foreground="#CFEFF5"
+                               FontStyle="Italic"
+                               FontSize="12"/>
+
+                    <TextBlock Text="Healthier Tomorrow."
+                               Foreground="#CFEFF5"
+                               FontStyle="Italic"
+                               FontSize="12"/>
+
+                    <Border Height="1"
+                            Background="#42647A"
+                            Margin="0,16,0,14"/>
+
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,0,8">
+
+                        <TextBlock Text="&#xE774;"
+                                   Style="{StaticResource MdlIcon}"
+                                   Foreground="#A9DDE8"
+                                   FontSize="14"
+                                   Margin="0,0,8,0"/>
+
+                        <TextBlock Text="{DynamicResource Language}"
+                                   Foreground="#A9DDE8"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <ComboBox x:Name="LanguageComboBox"
+                              SelectedIndex="0">
+
+                        <ComboBoxItem Content="English" Tag="en"/>
+                        <ComboBoxItem Content="தமிழ்" Tag="ta"/>
+                        <ComboBoxItem Content="Deutsch" Tag="de"/>
+
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- RIGHT CONTENT -->
+        <Grid Grid.Column="1" Margin="13,0,0,0">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="105"/>
+                <RowDefinition Height="92"/>
+                <RowDefinition Height="1.12*"/>
+                <RowDefinition Height="0.88*"/>
+                <RowDefinition Height="40"/>
+            </Grid.RowDefinitions>
+
+            <!-- TOP BANNER -->
+            <Border Grid.Row="0"
+                    CornerRadius="10"
+                    Margin="0,0,0,10"
+                    Padding="25,0">
+
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#063B5B" Offset="0"/>
+                        <GradientStop Color="#087A9B" Offset="0.65"/>
+                        <GradientStop Color="#5DB9D0" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+
+                        <TextBlock Text="Perfint Healthcare"
+                                   Foreground="White"
+                                   FontSize="28"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Product and Component Management System"
+                                   Foreground="#E0F5FA"
+                                   FontSize="16"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+
+                    <!-- DATE CHIP -->
+                    <Border Grid.Column="1"
+                            Background="#33FFFFFF"
+                            CornerRadius="16"
+                            Padding="14,7"
+                            VerticalAlignment="Center">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="&#xE787;"
+                                       Style="{StaticResource MdlIcon}"
+                                       Foreground="White"
+                                       FontSize="14"
+                                       Margin="0,0,8,0"/>
+
+                            <TextBlock
+                              Text="{Binding CurrentDate, StringFormat='{}{0:MMMM yyyy}'}"
+                                Foreground="White"
+                                FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- SUMMARY CARDS -->
+            <Grid Grid.Row="1" Margin="0,0,0,10">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- TOTAL PRODUCTS -->
+                <Border Grid.Column="0"
+                        Style="{StaticResource CardStyle}"
+                        Margin="0,0,6,0">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Border Background="#E4F1FF"
+                                CornerRadius="28"
+                                Width="52"
+                                Height="52">
+
+                            <TextBlock Text="&#x1F4E6;"
+                                       Style="{StaticResource EmojiIcon}"
+                                       FontSize="26"
+                                       Foreground="#2184D0"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="{DynamicResource TotalProducts}"
+                                       Style="{StaticResource CardCaption}"/>
+
+                            <TextBlock Text="{Binding TotalProductCount}"
+                                       Style="{StaticResource CardNumber}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- TOTAL COMPONENTS -->
+                <Border Grid.Column="1"
+                        Style="{StaticResource CardStyle}"
+                        Margin="3,0">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Border Background="#DDF7F6"
+                                CornerRadius="28"
+                                Width="52"
+                                Height="52">
+
+                            <TextBlock Text="&#x1F9E9;"
+                                       Style="{StaticResource EmojiIcon}"
+                                       FontSize="26"
+                                       Foreground="#08A6B5"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="{DynamicResource TotalComponents}"
+                                       Style="{StaticResource CardCaption}"/>
+
+                            <TextBlock
+                                Text="{Binding DataContext.Components.Count, ElementName=ComponentGroup}"
+                                Style="{StaticResource CardNumber}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ACTIVE PRODUCTS -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource CardStyle}"
+                        Margin="3,0"
+                        Background="#EAF8F2"
+                        BorderBrush="#CDEBDD">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Border Background="#DDF3E8"
+                                CornerRadius="28"
+                                Width="52"
+                                Height="52">
+
+                            <TextBlock Text="&#xE73E;"
+                                       Style="{StaticResource MdlIcon}"
+                                       FontSize="24"
+                                       Foreground="#079B78"
+                                       FontWeight="Bold"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="{DynamicResource ActiveProducts}"
+                                       Style="{StaticResource CardCaption}"/>
+
+                            <TextBlock Text="{Binding ActiveProductCount}"
+                                       Style="{StaticResource CardNumber}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- INACTIVE PRODUCTS -->
+                <Border Grid.Column="3"
+                        Style="{StaticResource CardStyle}"
+                        Margin="6,0,0,0"
+                        Background="#FDEEF0"
+                        BorderBrush="#F6D3D6">
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Border Background="#FADDE0"
+                                CornerRadius="28"
+                                Width="52"
+                                Height="52">
+
+                            <TextBlock Text="&#xE711;"
+                                       Style="{StaticResource MdlIcon}"
+                                       FontSize="22"
+                                       Foreground="#E34B50"
+                                       FontWeight="Bold"/>
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="{DynamicResource InactiveProducts}"
+                                       Style="{StaticResource CardCaption}"/>
+
+                            <TextBlock Text="{Binding InactiveProductCount}"
+                                       Style="{StaticResource CardNumber}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- PRODUCT MANAGEMENT -->
+            <Border Grid.Row="2"
+                    Style="{StaticResource CardStyle}"
+                    Padding="0"
+                    Margin="0,0,0,10">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="48"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- PRODUCT HEADER -->
+                    <Border Grid.Row="0"
+                            Background="#064568"
+                            CornerRadius="11,11,0,0"
+                            Padding="15,0">
+
+                        <DockPanel LastChildFill="False">
+
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="&#x1F4E6;"
+                                       Style="{StaticResource EmojiIcon}"
+                                       Foreground="White"
+                                       FontSize="20"
+                                       Margin="0,0,12,0"/>
+
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="{DynamicResource ProductManagement}"
+                                       Style="{StaticResource SectionTitle}"/>
+
+                            <Button DockPanel.Dock="Right"
+                                    Command="{Binding LoadCommand}"
+                                    Height="30"
+                                    MinWidth="95"
+                                    Margin="0"
+                                    VerticalAlignment="Center"
+                                    Background="#08A6B5">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="&#xE895;"
+                                               Style="{StaticResource MdlIcon}"
+                                               Margin="0,0,7,0"/>
+
+                                    <TextBlock Text="{DynamicResource Refresh}"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- PRODUCT BODY -->
+                    <Grid Grid.Row="1" Margin="12">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.9*"/>
+                            <ColumnDefinition Width="1.65*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- PRODUCT FORM -->
+                        <Grid Grid.Column="0" Margin="3,0,12,0">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="{DynamicResource ProductCode}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <TextBox Grid.Row="1"
+                                     Text="{Binding ProductCode, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBlock Grid.Row="2"
+                                       Text="{DynamicResource ProductName}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <TextBox Grid.Row="3"
+                                     Text="{Binding ProductName, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBlock Grid.Row="4"
+                                       Text="{DynamicResource Description}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <Grid Grid.Row="5">
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="75"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBox Grid.Row="0"
+                                         Height="65"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top"
+                                         Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <CheckBox Grid.Row="1"
+                                          Content="{DynamicResource Active}"
+                                          IsChecked="{Binding IsActive}"
+                                          Foreground="#173B59"
+                                          FontWeight="SemiBold"
+                                          Margin="3,2,0,8"/>
+
+                                <WrapPanel Grid.Row="2">
+
+                                    <Button Content="{DynamicResource Add}"
+                                            Style="{StaticResource AddStyle}"
+                                            Command="{Binding AddCommand}"/>
+
+                                    <Button Content="{DynamicResource Edit}"
+                                            Style="{StaticResource EditStyle}"
+                                            Command="{Binding EditCommand}"/>
+
+                                    <Button Content="{DynamicResource Update}"
+                                            Style="{StaticResource UpdateStyle}"
+                                            Command="{Binding UpdateCommand}"/>
+
+                                    <Button Content="{DynamicResource Delete}"
+                                            Style="{StaticResource DeleteStyle}"
+                                            Command="{Binding DeleteCommand}"/>
+
+                                    <Button Content="{DynamicResource Clear}"
+                                            Style="{StaticResource ClearStyle}"
+                                            Command="{Binding ClearCommand}"/>
+                                </WrapPanel>
+
+                                <!-- PRODUCT VALIDATION / STATUS MESSAGE -->
+                                <TextBlock Grid.Row="3"
+                                           Text="{Binding Message}"
+                                           Foreground="#D94848"
+                                           FontWeight="SemiBold"
+                                           TextWrapping="Wrap"
+                                           Margin="4,8,4,0"/>
+                            </Grid>
+                        </Grid>
+
+                        <!-- PRODUCT TABLE -->
+                        <Grid Grid.Column="1">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" Margin="0,0,0,8">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="125"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- SEARCH BOX -->
+                                <Grid Grid.Column="0" Margin="0,0,8,0">
+
+                                    <TextBox x:Name="SearchBox"
+                                             Margin="0"
+                                             Padding="34,6,9,6"
+                                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                    <TextBlock Text="&#xE721;"
+                                               Style="{StaticResource MdlIcon}"
+                                               HorizontalAlignment="Left"
+                                               Margin="12,0,0,0"
+                                               Foreground="#6C8AA3"
+                                               IsHitTestVisible="False"/>
+
+                                    <TextBlock Text="{DynamicResource SearchHint}"
+                                               Margin="34,0,0,0"
+                                               VerticalAlignment="Center"
+                                               Foreground="#8AA3B8"
+                                               IsHitTestVisible="False">
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+
+                                                <Setter Property="Visibility"
+                                                        Value="Collapsed"/>
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}"
+                                                                 Value="">
+
+                                                        <Setter Property="Visibility"
+                                                                Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+
+                                <!-- STATUS FILTER -->
+                                <ComboBox Grid.Column="1"
+                                          Margin="0"
+                                          SelectedValue="{Binding StatusFilter}"
+                                          SelectedValuePath="Tag"
+                                          SelectedIndex="0">
+
+                                    <ComboBoxItem Content="{DynamicResource All}"
+                                                  Tag="All"/>
+
+                                    <ComboBoxItem Content="{DynamicResource Active}"
+                                                  Tag="Active"/>
+
+                                    <ComboBoxItem Content="{DynamicResource Inactive}"
+                                                  Tag="Inactive"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <!-- PRODUCT DATAGRID -->
+                            <DataGrid Grid.Row="1"
+                                      x:Name="ProductsDataGrid"
+                                      ItemsSource="{Binding Products}"
+                                      SelectedItem="{Binding SelectedProduct}">
+
+                                <DataGrid.Columns>
+
+                                    <DataGridTextColumn
+                                        Header="{DynamicResource ID}"
+                                        Binding="{Binding ProductId}"
+                                        Width="55"/>
+
+                                    <DataGridTextColumn
+                                        Header="{DynamicResource Code}"
+                                        Binding="{Binding ProductCode}"
+                                        Width="90"/>
+
+                                    <DataGridTextColumn
+                                        Header="{DynamicResource Name}"
+                                        Binding="{Binding ProductName}"
+                                        Width="*"/>
+
+                                    <DataGridTextColumn
+                                        Header="{DynamicResource Description}"
+                                        Binding="{Binding Description}"
+                                        Width="1.2*"/>
+
+                                    <!-- ACTIVE STATUS -->
+                                    <DataGridTemplateColumn
+                                        Header="{DynamicResource Active}"
+                                        Width="75">
+
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+
+                                                <TextBlock FontFamily="Segoe MDL2 Assets"
+                                                           FontSize="16"
+                                                           HorizontalAlignment="Center">
+
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+
+                                                            <Setter Property="Text"
+                                                                    Value="&#xE711;"/>
+
+                                                            <Setter Property="Foreground"
+                                                                    Value="#E34B50"/>
+
+                                                            <Style.Triggers>
+
+                                                                <DataTrigger Binding="{Binding IsActive}"
+                                                                             Value="True">
+
+                                                                    <Setter Property="Text"
+                                                                            Value="&#xE73E;"/>
+
+                                                                    <Setter Property="Foreground"
+                                                                            Value="#079B78"/>
+                                                                </DataTrigger>
+
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn
+                                        Header="{DynamicResource TotalCost}"
+                                        Binding="{Binding TotalComponentCost, StringFormat=N2}"
+                                        Width="110"/>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- COMPONENT MANAGEMENT -->
+            <Border Grid.Row="3"
+                    x:Name="ComponentGroup"
+                    Style="{StaticResource CardStyle}"
+                    Padding="0"
+                    Margin="0,0,0,10">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="46"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- COMPONENT HEADER -->
+                    <Border Grid.Row="0"
+                            Background="#064568"
+                            CornerRadius="11,11,0,0"
+                            Padding="15,0">
+
+                        <DockPanel LastChildFill="False">
+
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="&#x1F9E9;"
+                                       Style="{StaticResource EmojiIcon}"
+                                       Foreground="White"
+                                       FontSize="20"
+                                       Margin="0,0,12,0"/>
+
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="{DynamicResource ComponentManagement}"
+                                       Style="{StaticResource SectionTitle}"/>
+
+                            <Border DockPanel.Dock="Right"
+                                    Background="#2B7396"
+                                    CornerRadius="12"
+                                    Padding="12,3"
+                                    VerticalAlignment="Center">
+
+                                <StackPanel Orientation="Horizontal">
+
+                                    <TextBlock Text="{DynamicResource Products}"
+                                               Foreground="#CFEFF5"
+                                               Margin="0,0,6,0"/>
+
+                                    <TextBlock
+                                        Text="{Binding SelectedItem.ProductCode, ElementName=ProductsDataGrid}"
+                                        Foreground="White"
+                                        FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- COMPONENT INPUTS -->
+                    <Grid Grid.Row="1" Margin="12,9,12,5">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="0.8*"/>
+                            <ColumnDefinition Width="0.95*"/>
+                            <ColumnDefinition Width="2.3*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0"
+                                    Margin="0,0,9,0">
+
+                            <TextBlock Text="{DynamicResource ComponentName}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <TextBox Text="{Binding ComponentName, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Margin="0,0,9,0">
+
+                            <TextBlock Text="{DynamicResource Quantity}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <!-- String input: validation occurs in ViewModel -->
+                            <TextBox Text="{Binding QuantityInput, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2"
+                                    Margin="0,0,9,0">
+
+                            <TextBlock Text="{DynamicResource UnitCost}"
+                                       Style="{StaticResource FieldLabel}"/>
+
+                            <!-- String input: validation occurs in ViewModel -->
+                            <TextBox Text="{Binding UnitCostInput, UpdateSourceTrigger=PropertyChanged}"/>
+                        </StackPanel>
+
+                        <WrapPanel Grid.Column="3"
+                                   VerticalAlignment="Bottom"
+                                   HorizontalAlignment="Right"
+                                   Margin="0,0,0,7">
+
+                            <Button Content="{DynamicResource Add}"
+                                    Style="{StaticResource AddStyle}"
+                                    Command="{Binding AddCommand}"/>
+
+                            <Button Content="{DynamicResource Edit}"
+                                    Style="{StaticResource EditStyle}"
+                                    Command="{Binding EditCommand}"/>
+
+                            <Button Content="{DynamicResource Update}"
+                                    Style="{StaticResource UpdateStyle}"
+                                    Command="{Binding UpdateCommand}"/>
+
+                            <Button Content="{DynamicResource Delete}"
+                                    Style="{StaticResource DeleteStyle}"
+                                    Command="{Binding DeleteCommand}"/>
+
+                            <Button Content="{DynamicResource Clear}"
+                                    Style="{StaticResource ClearStyle}"
+                                    Command="{Binding ClearCommand}"/>
+                        </WrapPanel>
+                    </Grid>
+
+                    <!-- COMPONENT TABLE AND TOTAL -->
+                    <Grid Grid.Row="2" Margin="12,0,12,12">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.1*"/>
+                            <ColumnDefinition Width="0.9*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- COMPONENT DATAGRID -->
+                        <DataGrid Grid.Column="0"
+                                  ItemsSource="{Binding Components}"
+                                  SelectedItem="{Binding SelectedComponent}"
+                                  Margin="0,0,10,0">
+
+                            <DataGrid.Columns>
+
+                                <DataGridTextColumn
+                                    Header="{DynamicResource ComponentID}"
+                                    Binding="{Binding ComponentId}"
+                                    Width="120"/>
+
+                                <DataGridTextColumn
+                                    Header="{DynamicResource ComponentName}"
+                                    Binding="{Binding ComponentName}"
+                                    Width="*"/>
+
+                                <DataGridTextColumn
+                                    Header="{DynamicResource Quantity}"
+                                    Binding="{Binding Quantity}"
+                                    Width="95"/>
+
+                                <DataGridTextColumn
+                                    Header="{DynamicResource UnitCost}"
+                                    Binding="{Binding UnitCost, StringFormat=N2}"
+                                    Width="110"/>
+
+                                <DataGridTextColumn
+                                    Header="{DynamicResource TotalCost}"
+                                    Binding="{Binding TotalCost, StringFormat=N2}"
+                                    Width="120"/>
+
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- TOTAL COST AND MESSAGE -->
+                        <StackPanel Grid.Column="1">
+
+                            <Border Background="#DDF5F5"
+                                    BorderBrush="#B6E6E7"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="14"
+                                    Margin="0,0,0,8">
+
+                                <StackPanel HorizontalAlignment="Center">
+
+                                    <TextBlock Text="&#xE8EF;"
+                                               Style="{StaticResource MdlIcon}"
+                                               Foreground="#079BAA"
+                                               FontSize="26"/>
+
+                                    <TextBlock Text="{DynamicResource ProductTotalCostLabel}"
+                                               Foreground="#174E69"
+                                               FontWeight="Bold"
+                                               FontSize="13"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4,0,0"/>
+
+                                    <TextBlock Text="{Binding ProductTotalCost, StringFormat=N2}"
+                                               Foreground="#078C9C"
+                                               FontSize="27"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#E5F7F0"
+                                    CornerRadius="9"
+                                    Padding="10">
+
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center">
+
+                                    <TextBlock Text="&#xE73E;"
+                                               Style="{StaticResource MdlIcon}"
+                                               Foreground="#147B60"
+                                               FontSize="16"
+                                               Margin="0,0,8,0"/>
+
+                                    <TextBlock Text="{Binding Message}"
+                                               Foreground="#147B60"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               VerticalAlignment="Center"
+                                               MaxWidth="260"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- BOTTOM STATUS BAR -->
+            <Border Grid.Row="4"
+                    Background="#063754"
+                    CornerRadius="7"
+                    Padding="14,0">
+
+                <DockPanel>
+
+                    <TextBlock DockPanel.Dock="Left"
+                               Text="●  Ready"
+                               Foreground="#43D58A"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+
+                    <TextBlock DockPanel.Dock="Left"
+                               Margin="18,0,0,0"
+                               Text="{Binding LastUpdated, StringFormat='Last Updated: {0:dddd, MMMM dd, yyyy hh:mm tt}', FallbackValue=''}"
+                               Foreground="#D7EDF5"
+                               FontSize="11"
+                               VerticalAlignment="Center"/>
+
+                    <TextBlock
+                        Text="PERFINT HEALTHCARE  |  Better Healthcare. A Healthier Tomorrow."
+                        Foreground="#D7EDF5"
+                        FontSize="11"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"/>
+                </DockPanel>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Window>
