@@ -129,8 +129,6 @@ One product can contain multiple components.
 <img width="539" height="914" alt="image" src="https://github.com/user-attachments/assets/d10139c9-360d-40e3-8be4-d7b88557669a" />
 
 
-*The structure above is illustrative. Update the folder and file names to match the actual Visual Studio solution before submission.*
-
 ## 7. Prerequisites
 
 Ensure the following are installed:
