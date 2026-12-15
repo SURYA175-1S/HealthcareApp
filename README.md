@@ -241,8 +241,6 @@ The notification event communicates operation messages to the main application w
 
 ## 14. Author
 
-**Developed as part of the Intern Software Programming Assessment.**
-
 **Project:** Product and Component Management Application
 **Domain:** Medical Device Product Management
 **Repository:** [HealthcareApp](https://github.com/SURYA175-1S/HealthcareApp)
