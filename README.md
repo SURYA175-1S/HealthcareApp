@@ -126,7 +126,8 @@ One product can contain multiple components.
 
 ## 6. Project Structure
 
-<img width="539" height="914" alt="image" src="https://github.com/user-attachments/assets/d10139c9-360d-40e3-8be4-d7b88557669a" />
+<img width="309" height="658" alt="image" src="https://github.com/user-attachments/assets/65fe401c-ec04-47f9-a46d-cd0868f650f6" />
+
 
 
 ## 7. Prerequisites
