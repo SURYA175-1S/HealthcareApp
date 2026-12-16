@@ -30,6 +30,8 @@ namespace PerfintHealthcareApp.ViewModels
         private string searchText = "";
         private string statusFilter = "All";
 
+        
+
         private int totalProductCount;
         private int activeProductCount;
         private int inactiveProductCount;
