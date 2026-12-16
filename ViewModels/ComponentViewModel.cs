@@ -30,7 +30,7 @@ namespace PerfintHealthcareApp.ViewModels
         private string message = "";
         private string quantityInput = "1";
         private string unitCostInput = "0";
-        private PerfintHealthcareApp.Models.Component? selectedComponent;
+        private PerfintHealthcareApp.Models.Component? selectedComponent; 
 
         private string GetText(string key)
         {
