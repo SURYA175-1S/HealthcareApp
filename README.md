@@ -78,7 +78,8 @@ The application follows the MVVM pattern with repository and service layers.
 
 ### Application Flow
 
-<img width="931" height="1403" alt="image" src="https://github.com/user-attachments/assets/1d756177-e712-4764-b9be-5ea26df3250b" />
+![Uploading image.png…]()
+
 
 
 ## 5. Database Design
